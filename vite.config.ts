@@ -1,6 +1,6 @@
 import { mdsvex } from 'mdsvex';
 import { anchors } from '@mdsvex/plugin-anchors';
-import adapter from '@sveltejs/adapter-cloudflare';
+import adapter from '@sveltejs/adapter-static';
 import { createHighlighter } from 'shiki';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -32,6 +32,13 @@ export default defineConfig({
 				return shiki.codeToHtml(code, { lang: language, theme, tabindex: false });
 			}
 		}),
-		sveltekit({ adapter: adapter() })
+		sveltekit({
+			adapter: adapter({
+				fallback: '404.html'
+			}),
+			paths: {
+				origin: 'https://thani.sh'
+			}
+		})
 	]
 });

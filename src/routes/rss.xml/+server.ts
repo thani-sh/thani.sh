@@ -1,6 +1,8 @@
 import { getPosts } from '#lib/data.ts';
 import type { RequestHandler } from './$types';
 
+export const prerender = true;
+
 const escapeXml = (s: string): string =>
 	s
 		.replace(/&/g, '&amp;')
@@ -45,7 +47,7 @@ export const GET: RequestHandler = async ({ url }) => {
 	return new Response(xml, {
 		headers: {
 			'Content-Type': 'application/xml; charset=utf-8',
-			// Cloudflare (adapter-cloudflare) will cache based on these headers.
+			// Static file served by GitHub Pages.
 			'Cache-Control': 'public, max-age=3600'
 		}
 	});

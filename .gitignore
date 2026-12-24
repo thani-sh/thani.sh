@@ -8,7 +8,6 @@ node_modules
 /.svelte-kit
 /.parcel-cache
 /.wrangler
-/.cloudflare
 /build
 /static/blog
 
