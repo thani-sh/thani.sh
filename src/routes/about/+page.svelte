@@ -2,14 +2,15 @@
 	import SocialIcons from '#lib/ui/SocialIcons.svelte';
 
 	// Career data: chronological order. Kadira first (Storybook birthplace),
-	// then Creately → Klarna → Normative → PostNord. Only the start year on
-	// each node. Gaps are implied by the timeline rhythm, not spelled out.
+	// then Creately → Klarna → Normative → PostNord → Eficode. Only the start
+	// year on each node. Gaps are implied by the timeline rhythm, not spelled out.
 	const roles = [
 		{ dates: '2015', company: 'Kadira', current: false },
 		{ dates: '2016', company: 'Creately', current: false },
 		{ dates: '2020', company: 'Klarna', current: false },
 		{ dates: '2023', company: 'Normative', current: false },
-		{ dates: '2025', company: 'PostNord', current: true }
+		{ dates: '2025', company: 'PostNord', current: false },
+		{ dates: '2026', company: 'Eficode', current: true }
 	];
 </script>
 
@@ -44,7 +45,7 @@
 			<span class="text-primary">##</span> whoami
 		</h3>
 		<p class="mt-4 text-base-content/80 leading-relaxed">
-			I'm a Sweden-based software engineer with 10+ years of professional coding experience. These days, I mostly build with TypeScript and Go, while dedicating my weekends to mastering AI through hands-on side projects.
+			I am a software engineer with 10+ years of professional coding experience, based in Knivsta, Sweden. These days, I work as a Senior Innovation Engineer at Eficode focused on AI and SDLC, while mostly building with TypeScript and Go and dedicating my weekends to hands-on AI side projects.
 		</p>
 	</section>
 
@@ -54,10 +55,10 @@
 			<span class="text-primary">##</span> career
 		</h3>
 		<p class="mt-4 text-base-content/80 leading-relaxed">
-			Co-founded Kadira (where I helped lay the initial bricks for Storybook), built Creately's collaborative editor, kept Klarna's monthly invoice smoooth, wrote more SQL than is healthy at Normative, and now leading a full-stack team at PostNord.
+			Co-founded Kadira (where I helped lay the initial bricks for Storybook), built Creately's collaborative editor, kept Klarna's monthly invoice smoooth, wrote more SQL than is healthy at Normative, led a full-stack team at PostNord, and now focus on AI and SDLC as a Senior Innovation Engineer at Eficode.
 		</p>
 
-		<ol class="mt-8 grid grid-cols-1 gap-y-10 sm:grid-cols-5 sm:gap-x-4">
+		<ol class="mt-8 grid grid-cols-1 gap-y-10 sm:grid-cols-6 sm:gap-x-4">
 			{#each roles as role, i (role.company)}
 				<li class="relative flex flex-col pl-7 sm:items-center sm:pl-0 sm:pt-7">
 					<!-- Desktop: horizontal connecting lines (left half + right half of cell) -->
