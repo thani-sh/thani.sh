@@ -3,14 +3,14 @@ title: Elastic Iframes
 description: Sometimes it become necessary to use iframes when building some web  applications. Often we have them hidden but sometimes iframes can be  useful visible too.
 date: 2014-03-29
 tags: ['js']
-layout: 'blog'
+template: 'blog'
 ---
 
 Sometimes it become necessary to use iframes when building some web applications. Often we have them hidden but sometimes iframes can be useful visible too.
 
 For Node Knockout 2013, I was working with Meteorhacks on Open Comment Box (meteorhacks.2013.nodeknockout.com). It's like a self-hosted Disqus alternative. We kept the comments view inside an iframe to make sure it doesn't clash with main website styles and for security reasons. The comment system is real-time. So, comments visible changes frequently and it required the iframe containing these comments to resize in order to avoid scrollbars.
 
-If we're on the same origin, one of the things we can do is to continually check if the **scrollHeight** of the child frame document body changes and update the iframe height.
+If we're on the same origin, one of the things we can do is to continually check if the *scrollHeight* of the child frame document body changes and update the iframe height.
 
 ```js
 (function (iframe) {
@@ -27,9 +27,9 @@ If we're on the same origin, one of the things we can do is to continually check
 
 Because of security approaches taken by modern web browsers, this will not work if you have the iframe and parent window in different origins. This is a security enhancement, not a bug so can't much expect it to get _fixed_ in the future.
 
-If pages belong to different origins the parent window is not allowed to access information about content inside the iframe. **I'll be spooked out of my skin if it can and definitely avoid using such a web browser**.
+If pages belong to different origins the parent window is not allowed to access information about content inside the iframe. *I'll be spooked out of my skin if it can and definitely avoid using such a web browser*.
 
-As a cross-origin solution, what we can do is to move the function which tracks height changes to the page loaded inside the iframe (_Assuming you can control both parent and child frame pages_). And use **postMessage** to update the height on parent window. To keep things more interesting I'm going to use mozilla jschannel to organize postMessage messages.
+As a cross-origin solution, what we can do is to move the function which tracks height changes to the page loaded inside the iframe (_Assuming you can control both parent and child frame pages_). And use *postMessage* to update the height on parent window. To keep things more interesting I'm going to use mozilla jschannel to organize postMessage messages.
 
 First, include jschannel by adding this script tag to both pages (parent window and page inside iframe).
 

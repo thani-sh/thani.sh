@@ -3,7 +3,7 @@ title: Aggregation for Firebase
 description: Assume we need to create a realtime dashboard to show some summary values. Usually, with Firebase, we'll have to get all data to the client and process them there.
 date: 2014-05-24
 tags: ['js', 'firebase']
-layout: 'blog'
+template: 'blog'
 ---
 
 Assume we need to create a realtime dashboard to show some summary values. Usually, with Firebase, we'll have to get all data to the client and process them there. But this can only work for small data sets. If we have a few megabytes of data or more, this approach can get really slow. And we must aggregate values on each and every client application (web, mobile, etc).
@@ -61,9 +61,9 @@ module.exports = function (opts) {
 };
 ```
 
-It's not efficient to aggregate all data whenever something changes. For our luck, Firebase gives us 2 important events child_added and child_removed. This way, we can make the aggregation work almost realtime and also reduce response time, data transfer and Firebase API usage.
+It's not efficient to aggregate all data whenever something changes. For our luck, Firebase gives us 2 important events child\_added and child\_removed. This way, we can make the aggregation work almost realtime and also reduce response time, data transfer and Firebase API usage.
 
-First thing we need to do is reset data at resultsRef and listen to child_added and child_removed events. If we check the child_added event, first it updates the count and then finds the total for each field given by the user and finally it updates the resultsRef.
+First thing we need to do is reset data at resultsRef and listen to child\_added and child\_removed events. If we check the child\_added event, first it updates the count and then finds the total for each field given by the user and finally it updates the resultsRef.
 
 Whenever we need to aggregate some data, we can require this module and use it. Here's an example which aggregates 2 fields and uses another field to group them.
 

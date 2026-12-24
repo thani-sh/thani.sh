@@ -3,11 +3,11 @@ title: Multiplayer Tetris Game (part 4)
 description: This tutorial continues where we left off on part 3. We will add some tests to make sure the game is working as expected.
 date: 2022-11-20
 tags: ['js']
-layout: 'blog'
+template: 'blog'
 ---
 
 <script>
-import { GameIframe } from "$lib/ui";
+import { GameIframe } from "#lib/ui/index.ts";
 </script>
 
 This tutorial continues where we left off on part 3. We will add some tests to make sure the game is working as expected.
@@ -56,9 +56,9 @@ Please note that because the game code is written in typescript, we need to use 
 
 In the future, if someone reads the ADR, they can clearly see why we decided to go this way and that we made the decision fully aware of all the negative consequences of that decision.
 
-You can read more about how to write unit tests here: [https://nodejs.org/api/test.html](https://nodejs.org/api/test.html). And here are some example unit tests for one of the game world rules:
+You can read more about how to write unit tests here: <https://nodejs.org/api/test.html>. And here are some example unit tests for one of the game world rules:
 
-**world_rule.test.js**
+*world\_rule.test.js*
 
 ```ts
 import * as assert from 'node:assert';
@@ -143,7 +143,7 @@ describe('World Rules', () => {
 });
 ```
 
-You can run these tests using the built-in test runner for NodeJS. It will recursively search load files which match a given criteria such as the file name ending with `.test.js`. You can read more here: https://nodejs.org/api/test.html#test-runner-execution-model
+You can run these tests using the built-in test runner for NodeJS. It will recursively search load files which match a given criteria such as the file name ending with `.test.js`. You can read more here: <https://nodejs.org/api/test.html#test-runner-execution-model>
 
 ```shell
 npm install -D tsx

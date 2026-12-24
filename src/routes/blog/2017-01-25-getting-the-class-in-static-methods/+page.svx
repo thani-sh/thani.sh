@@ -3,7 +3,7 @@ title: The class in static methods
 description: This is useful when writing static methods which can be inherited by other classes. Here's an example.
 date: 2017-01-25
 tags: ['js']
-layout: 'blog'
+template: 'blog'
 ---
 
 This is useful when writing static methods which can be inherited by other classes. Here's an example:

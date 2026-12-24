@@ -1,7 +1,7 @@
 ---
 title: Architecture review - Gemini 2.5 Pro
 parent: 2025-05-25-multiplayer-tetris-game-part-5
-layout: 'page'
+template: 'page'
 ---
 
 The architecture of your multiplayer Tetris game demonstrates a commendable iterative development process, starting from vanilla JavaScript and progressively incorporating more robust solutions like TypeScript and PixiJS as complexity grew. The use of Architecture Decision Records (ADRs) for significant choices such as language, rendering, and testing strategy (ADR#02, ADR#03, and unit testing ADR) is a strong practice, ensuring clarity and rationale behind architectural shifts. The initial component design provided a good separation of concerns for shapes, player actions, and game rules, which has been built upon.

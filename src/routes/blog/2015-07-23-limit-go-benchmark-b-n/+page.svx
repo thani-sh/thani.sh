@@ -3,7 +3,7 @@ title: Limit Go Benchmark b.N
 description: Operations count (b.N) can be set inside the function to limit the number of operations Go benchmark does. But perhaps this is a sign there might be other issues.
 date: 2015-07-23
 tags: ['go']
-layout: 'blog'
+template: 'blog'
 ---
 
 Operations count (b.N) can be set inside the function to limit the number of operations Go benchmark does. But perhaps this is a sign there might be other issues.
@@ -43,7 +43,7 @@ ok  	temporary/test	2.117s
 
 ```
 
-**In some cases it's not feasible to run a benchmark that number of times.** For an example, if the benchmark involves writing data to the disk, benchmarks would often crash with a "too many open files" error.
+*In some cases it's not feasible to run a benchmark that number of times.* For an example, if the benchmark involves writing data to the disk, benchmarks would often crash with a "too many open files" error.
 
 Being able to limit benchmark operations count makes it possible to write benchmarks for even more complex code. Unfortunately although there's an argument to set the benchmark time and none for setting the count. Limiting benchmark count is extremely easy it would be silly to write a blog post on it if it's documented. It can be set simply by changing `b.N` inside the benchmark to an appropriate number. The above example benchmark can be compared to one where we've set the number of Ops to verify.
 

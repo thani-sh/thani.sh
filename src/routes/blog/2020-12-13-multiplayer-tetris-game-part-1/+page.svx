@@ -3,11 +3,11 @@ title: Multiplayer Tetris Game (part 1)
 description: A tutorial about writing a multiplayer game from scratch. Starting from solidifying the requirements and continues all the way up to creating a working prototype with vanilla js.
 date: 2020-12-13
 tags: ['js']
-layout: 'blog'
+template: 'blog'
 ---
 
 <script>
-import { GameIframe } from "$lib/ui";
+import { GameIframe } from "#lib/ui/index.ts";
 import img1 from "./images/basic-components.png";
 </script>
 

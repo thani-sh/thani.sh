@@ -3,7 +3,7 @@ title: Multiplayer Tetris Game (part 6)
 description: Instead of the step by step approach we followed on the previous article, what would happen if we simply asked the AI agent? Would it still be able to complete the task?
 date: 2025-06-08
 tags: ['js', 'ai']
-layout: 'blog'
+template: 'blog'
 ---
 
 <script>
@@ -14,7 +14,7 @@ import img3 from "./images/client_game.png";
 
 On the last blog post of this series, we started from a split screen multiplayer game and progressed towards a running multiplayer game (although it had some minor bugs). We approached this task step-by-step carefully documenting all the decisions we made. And for used outputs from each step as input for following steps. Before reviewing the code, let's see if we can get the same result with a single step.
 
-> **Prompt:**
+> *Prompt:*
 >
 > As an expert software architect and engineer hired to build a multi player tetris game. Understand and evaluate the architecture of the multi player tetris game described on these blog posts, ADRs and proof of concept code. Explain your evaluation thought process and at the end suggest what can be improved in 3-5 sentences.
 >
@@ -28,7 +28,7 @@ On the last blog post of this series, we started from a split screen multiplayer
 >
 > ### Build the server
 >
-> Design a Websocket based API that can be used to send player actions to the server and state changes to the client. Use the user flow and existing client side code to determine what message types should be supported. For example: methods on the Renderer interface can be mapped to some of the messages the server needs to send the client so the client can render. Instead of sending the entire state, only send incremental changes using the renderer interface. There's no need to send the full game state to the client. Renderer based messages are not optional, it's the most important. Players should send a "ready" message to the server. When all players are ready, the server will send a "game_started" message to the client. This will make the client navigate to the game page and the game will start. Write an ADR in markdown that describes the API. Follow the style used by other ADRs in the app. Setup a new NodeJS + Typescript project in the `server` directory. Use Yarn v4 as the package manager. Create a package.json file. Add a script to start the server on port 8000. Create a tsconfig file that would work with ts-node. Then generate a WebSocket server implementing the previously defined API and the user flow. Please note that there can be multiple active games running in parallel. Copy all game logic code from the proof of concept directory but replace the pixi.js renderer with a network renderer that would forward changes as websocket messages to clients.
+> Design a Websocket based API that can be used to send player actions to the server and state changes to the client. Use the user flow and existing client side code to determine what message types should be supported. For example: methods on the Renderer interface can be mapped to some of the messages the server needs to send the client so the client can render. Instead of sending the entire state, only send incremental changes using the renderer interface. There's no need to send the full game state to the client. Renderer based messages are not optional, it's the most important. Players should send a "ready" message to the server. When all players are ready, the server will send a "game\_started" message to the client. This will make the client navigate to the game page and the game will start. Write an ADR in markdown that describes the API. Follow the style used by other ADRs in the app. Setup a new NodeJS + Typescript project in the `server` directory. Use Yarn v4 as the package manager. Create a package.json file. Add a script to start the server on port 8000. Create a tsconfig file that would work with ts-node. Then generate a WebSocket server implementing the previously defined API and the user flow. Please note that there can be multiple active games running in parallel. Copy all game logic code from the proof of concept directory but replace the pixi.js renderer with a network renderer that would forward changes as websocket messages to clients.
 >
 > ### Documentation
 >
@@ -52,7 +52,7 @@ On previous blog post, we separated components between the client and the server
 
 ### WebSocket API
 
-At a high level, the API definition is exactly the same as what we got with slight differences in words. It removed message types "game_over" and "error" but that's not critical for the first version.
+At a high level, the API definition is exactly the same as what we got with slight differences in words. It removed message types "game\_over" and "error" but that's not critical for the first version.
 
 One major difference from the previous attempt is that it doesn't explain each websocket message in detail. We will soon see that this caused the client and server to implement it in different ways.
 
@@ -66,7 +66,7 @@ For some reasons, it made a much nicer UI compared to last time.
 
 The game client serves but it's failing when it tries to parse incoming websocket messages.
 
-> **Prompt:** Find why I'm getting this error on the client when creating a new game
+> *Prompt:* Find why I'm getting this error on the client when creating a new game
 >
 > ```
 > Failed to parse WebSocket message: TypeError: Cannot read properties of undefined (reading 'gameId')
@@ -83,7 +83,7 @@ The client was expecting certain fields (eg: "gameId") under payload but the ser
 >
 > Now let me check and fix other server messages that need to be wrapped with payload: ...
 >
-> The client is expecting renderer messages with specific types like "insert_shape", "update_shape", etc., but the server is sending "render_shape" with different data structures. Let me check the client types for renderer messages:
+> The client is expecting renderer messages with specific types like "insert\_shape", "update\_shape", etc., but the server is sending "render\_shape" with different data structures. Let me check the client types for renderer messages:
 
 Now we are able to join the game lobby, mark ourselves as ready and start the game.
 
@@ -91,7 +91,7 @@ Now we are able to join the game lobby, mark ourselves as ready and start the ga
 
 When starting the game, we get another error. This is the same issue we ran into on the last blog post. Let's use the same basic prompt to fix this.
 
-> **Prompt:** Find why I'm getting this error on the client when starting a game.
+> *Prompt:* Find why I'm getting this error on the client when starting a game.
 >
 > ```
 > Failed to parse WebSocket message: TypeError: Cannot read properties of undefined (reading 'position')
@@ -107,7 +107,7 @@ The game starts, but only for the player who created the game, the other player 
 
 Can we fix 2 unrelated bugs on the same prompt? probably not a good idea but let's give it a try.
 
-> **Prompt:** You are an expert computer game developer hired to fix bugs with this multiplayer tetris game. Early test users have observed the following bugs.
+> *Prompt:* You are an expert computer game developer hired to fix bugs with this multiplayer tetris game. Early test users have observed the following bugs.
 >
 > - Bug 1: When 2 players join and start a game, only the player who created the game receive shape updates from the server.
 > - Bug 2: After starting the game, websocket messages related to user actions are sent to the server but it doesn't seem to have any effect.

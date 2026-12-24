@@ -3,7 +3,7 @@ title: Organizing files in Meteor
 description: Starting hacking on a project with Meteor is lots of fun. But things can become a mess very easily. Meteor does not have too much restrictions on how to organize our project.
 date: 2014-05-02
 tags: ['meteor']
-layout: 'blog'
+template: 'blog'
 ---
 
 Starting hacking on a project with Meteor is lots of fun. But things can become a mess very easily. Meteor does not have too much restrictions on how to organize our project files but it'll be useful to know some of its ways.

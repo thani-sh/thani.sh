@@ -3,7 +3,7 @@ title: Multiplayer Tetris Game (part 5)
 description: We can take our game a step forward by allowing users to play from multiple devices. This time, let's try to use some AI agents to do the coding.
 date: 2025-05-25
 tags: ['js', 'ai']
-layout: 'blog'
+template: 'blog'
 ---
 
 <script>
@@ -16,33 +16,33 @@ I'm used to write code by hand and often paying too much attention to how the co
 
 Let's see what AI agents "think" about our current architecture and whether they come up with anything interesting. The prompt I'd like to try is below and we will add all blog posts in this series, and ADRs and the latest code up to this point as context.
 
-> **Prompt:** As an expert software architecture consultant. Understand and evaluate the architecture of the multi player tetris game described on these blog posts, ADRs and proof of concept code. Explain your evaluation thought process and at the end suggest what can be improved in 3-5 sentences.
+> *Prompt:* As an expert software architecture consultant. Understand and evaluate the architecture of the multi player tetris game described on these blog posts, ADRs and proof of concept code. Explain your evaluation thought process and at the end suggest what can be improved in 3-5 sentences.
 
 Is this a good prompt? I have no idea. I guess I'm just going with vibes. The question is quite open and we are not suggesting anything specific for adding support for multiple devices. Here are general suggestions from several models available on Github Copilot in Visual Studio Code.
 
-**GPT-4.1**
+*GPT-4.1*
 
 > Your architecture is robust for local multiplayer and well-structured for maintainability and extensibility. To improve, focus on abstracting input sources, serializing and synchronizing game state, and introducing a networking layer to support multi-device multiplayer. Adding integration tests and optimizing performance-critical sections will further future-proof the codebase. This will enable the game to scale from local to remote multiplayer with minimal disruption to the core logic.
 > [Full Response](/blog/2025-05-25-multiplayer-tetris-game-part-5/children/architecture-review-gpt-4.1/)
 
-**Gemini 2.5 Pro**
+*Gemini 2.5 Pro*
 
 > To improve, consider further modularizing the core game logic, potentially extracting state management into a more defined module to prepare for complexities like network synchronization. Abstracting input handling away from direct keyboard events will be beneficial for supporting different input methods or networked play. Finally, formalizing the game state into a serializable format will be essential if you plan to expand to multi-device multiplayer, enabling easier transmission and synchronization across clients.
 > [Full Response](/blog/2025-05-25-multiplayer-tetris-game-part-5/children/architecture-review-gemini-2.5-pro/)
 
-**Claude 3.7 Sonnet**
+*Claude 3.7 Sonnet*
 
 > The architecture is well-structured for a client-side game but could be improved by implementing a more robust state management system, centralizing configuration, providing better abstractions for input handling, and preparing for potential network play by separating client/server concerns. Additionally, optimizing performance for rendering and collision detection would be beneficial for scaling to more complex game scenarios.
 > [Full Response](/blog/2025-05-25-multiplayer-tetris-game-part-5/children/architecture-review-claude-3.7-sonnet/)
 
 Here's a table from above summaries (generated using GPT-4.1).
 
-| Main Point                                                                              | GPT-4.1 | Gemini 2.5 Pro | Claude 3.7 Sonnet |
-| --------------------------------------------------------------------------------------- | :-----: | :------------: | :---------------: |
-| Abstract input sources/handling away from direct keyboard events                        |   ✔    |       ✔       |        ✔         |
-| Serialize/formalize game state for synchronization and network play                     |   ✔    |       ✔       |        ✔         |
-| Introduce networking layer/separate client/server concerns for multi-device multiplayer |   ✔    |       ✔       |        ✔         |
-| Optimize performance-critical sections (e.g., rendering, collision detection)           |   ✔    |                |        ✔         |
+| Main Point | GPT-4.1 | Gemini 2.5 Pro | Claude 3.7 Sonnet |
+| --- | :---: | :---: | :---: |
+| Abstract input sources/handling away from direct keyboard events | ✔ | ✔ | ✔ |
+| Serialize/formalize game state for synchronization and network play | ✔ | ✔ | ✔ |
+| Introduce networking layer/separate client/server concerns for multi-device multiplayer | ✔ | ✔ | ✔ |
+| Optimize performance-critical sections (e.g., rendering, collision detection) | ✔ |  | ✔ |
 
 Just from a glance, we can see that all 3 models are recommending better abstraction for input and networking and a serializable game state. But does it make sense? do we really need to abstract some parts of the code to support player input from other devices or make any changes to support serialization? we'll take a look at these suggestions in a follow-up blog post but let's assume these are correct and continue.
 
@@ -52,7 +52,7 @@ Just from a glance, we can see that all 3 models are recommending better abstrac
 
 Next, let's see if the models are good enough to come up with a plan to implement these changes. We will be using GPT-4.1 from now on unless it mentions otherwise.
 
-> **Prompt:** As an expert software architecture consultant hired to add multiple device support to a split screen multi player game. Understand and evaluate the architecture of the multi player tetris game described on these blog posts, ADRs, architecture reviews and proof of concept code. List down the main components of the new system, their responsibilities and where would they live (eg: client or server). Come up with a step by step execution plan to implement this new requirement.
+> *Prompt:* As an expert software architecture consultant hired to add multiple device support to a split screen multi player game. Understand and evaluate the architecture of the multi player tetris game described on these blog posts, ADRs, architecture reviews and proof of concept code. List down the main components of the new system, their responsibilities and where would they live (eg: client or server). Come up with a step by step execution plan to implement this new requirement.
 
 You can read the [full response](/blog/2025-05-25-multiplayer-tetris-game-part-5/children/implementation-steps-gpt-4.1/) here and once again we are going to assume the response is correct and continue. Let's see how far we can go on vibes.
 
@@ -70,7 +70,7 @@ You can read the [full response](/blog/2025-05-25-multiplayer-tetris-game-part-5
 
 Let's write an ADR that describe how we are going to split code across the client and the server.
 
-> **Prompt:** As an expert software architecture consultant hired to add multiple device support to a split screen multi player game. Carefully read given architecture review documents and proposed implementation steps. Write an ADR in markdown that describe how the components are split between the client and the server. Follow the style used by other ADRs in the app.
+> *Prompt:* As an expert software architecture consultant hired to add multiple device support to a split screen multi player game. Carefully read given architecture review documents and proposed implementation steps. Write an ADR in markdown that describe how the components are split between the client and the server. Follow the style used by other ADRs in the app.
 
 ```md
 # 04. Client vs. server components
@@ -111,7 +111,7 @@ To support multiplayer gameplay across multiple devices, the architecture must b
 
 Before going further into implementation, let's describe how a user experience would look like. Perhaps we can use a model to generate this as well.
 
-> **Prompt:** As an expert computer game user experience consultant define how the user flow would look like for a multi player tetris game. From the point where the client loads the web page, creates or joins a game, start and play and eventually end the game. List down what pages should be there on the client ,what actions the user can do on each page. Write an ADR with findings following the same style as other ADRs.
+> *Prompt:* As an expert computer game user experience consultant define how the user flow would look like for a multi player tetris game. From the point where the client loads the web page, creates or joins a game, start and play and eventually end the game. List down what pages should be there on the client ,what actions the user can do on each page. Write an ADR with findings following the same style as other ADRs.
 
 ```md
 # 06. Multiplayer Tetris User Experience Flow
@@ -196,11 +196,11 @@ The multiplayer Tetris client will consist of the following main pages/screens:
 
 Based on this user flow, now we can design an API. The AI model seems to prefer sending the entire game state to the client all the time, perhaps we can suggest it to use the `Renderer` interface as the point where the server needs to send messages to the client and methods on the renderer interface can be some of the messages the server sends the client.
 
-> **Prompt:** As an expert software architecture consultant hired to add multiple device support to a split screen multi player game. Carefully read given architecture review documents and proposed implementation steps. Design a Websocket based API that can be used to send player actions to the server and state changes to the client. Write an ADR in markdown that describes the API. Follow the style used by other ADRs in the app.
+> *Prompt:* As an expert software architecture consultant hired to add multiple device support to a split screen multi player game. Carefully read given architecture review documents and proposed implementation steps. Design a Websocket based API that can be used to send player actions to the server and state changes to the client. Write an ADR in markdown that describes the API. Follow the style used by other ADRs in the app.
 
 It didn't generate what I expected so let's try changing the prompt to avoid the mistakes it did.
 
-> **Prompt:** As an expert software architecture consultant hired to add multiple device support to a split screen multi player game. Carefully read given architecture review documents and proposed implementation steps. Design a Websocket based API that can be used to send player actions to the server and state changes to the client. Use ADR#5 that describes the user flow and existing the client side code to determine what message types should be supported. For example: methods on the Renderer interface can be mapped to some of the messages the server needs to send the client so the client can render. Instead of sending the entire state, only send incremental changes using the renderer interface. There's no need to send the full game state to the client. Renderer based messages are not optional, it's the most important. Players should send a "ready" message to the server. When all players are ready, the server will send a "game_started" message to the client. This will make the client navigate to the game page and the game will start. Write an ADR in markdown that describes the API. Follow the style used by other ADRs in the app.
+> *Prompt:* As an expert software architecture consultant hired to add multiple device support to a split screen multi player game. Carefully read given architecture review documents and proposed implementation steps. Design a Websocket based API that can be used to send player actions to the server and state changes to the client. Use ADR#5 that describes the user flow and existing the client side code to determine what message types should be supported. For example: methods on the Renderer interface can be mapped to some of the messages the server needs to send the client so the client can render. Instead of sending the entire state, only send incremental changes using the renderer interface. There's no need to send the full game state to the client. Renderer based messages are not optional, it's the most important. Players should send a "ready" message to the server. When all players are ready, the server will send a "game\_started" message to the client. This will make the client navigate to the game page and the game will start. Write an ADR in markdown that describes the API. Follow the style used by other ADRs in the app.
 
 ```md
 # 06. WebSocket Server API for Multiplayer Tetris
@@ -296,7 +296,7 @@ I'm not going to go through all the details, we're going to go with the vibe. Th
 
 Next, let's get to generating the code. Perhaps we should try out a different model instead. The internet seem to love "Claude Sonnet 4", so let's give it a try. Is it too much to ask in one go? Let's try it out.
 
-> **Prompt:** As an expert software engineer hired to add multiple device support to a split screen multi player game. Carefully read and understand given blog posts, architecture review documents, ADRs and proposed implementation steps. Give extra attention to ADRs that describe the user flow and the websocket API.
+> *Prompt:* As an expert software engineer hired to add multiple device support to a split screen multi player game. Carefully read and understand given blog posts, architecture review documents, ADRs and proposed implementation steps. Give extra attention to ADRs that describe the user flow and the websocket API.
 >
 > Task 1: Setup a new NodeJS + Typescript project in the `server` directory. Use Yarn v4 as the package manager. Create a package.json file. Add a script tos tart the server on port 8000. Create a tsconfig file that would work with ts-node. Then generate a WebSocket server implementing the API described on ADR#6 and the user flow described on ADR#5. Please note that there can be multiple active games running in parallel. Copy all game logic code from the proof of concept directory but replace the pixi.js renderer with a network renderer that would forward changes as websocket messages to clients.
 >
@@ -306,7 +306,7 @@ It created an empty package.json file and then struggled with it file for a whil
 
 Let's fix some bugs. The first one is quite simple, the PIXI.js library is not included in the index.html file. We can fix it with a simple prompt.
 
-> **Prompt:** /fix fix the bug where PIXI is not available on window. See how it's loaded on the proof of concept code and fix this.
+> *Prompt:* /fix fix the bug where PIXI is not available on window. See how it's loaded on the proof of concept code and fix this.
 
 Next, it seems it's failing to update a shape because it tries to get the shape by reference, this would no longer work because the shape object we receive from the server and the shape object available on the client are not the same.
 
@@ -319,7 +319,7 @@ renderer.ts:80 Uncaught TypeError: Cannot read properties of undefined (reading 
 
 Let's see if it is smart enough to figure this out without any help.
 
-> **Prompt:** Find out why I am getting this error on the client when trying to play the game.
+> *Prompt:* Find out why I am getting this error on the client when trying to play the game.
 > renderer.ts:80 Uncaught TypeError: Cannot read properties of undefined (reading 'position')
 > at Object.updateShape (renderer.ts:80:8)
 > at TetrisClient.handleServerMessage (app.ts:350:31)

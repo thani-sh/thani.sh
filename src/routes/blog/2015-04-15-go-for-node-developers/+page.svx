@@ -3,14 +3,14 @@ title: Go for Node developers
 description: I'm developing Node apps for years and started working with Go last month. So far, I like it as much as I like Node. So I hope to blog some quick tips about Go (aka Golang).
 date: 2015-04-15
 tags: ['node', 'go']
-layout: 'blog'
+template: 'blog'
 ---
 
 I'm developing Node apps for years and started working with Go last month. So far, I like it as much as I like Node. So I hope to blog some quick tips about Go (aka Golang) for Node developers starting with the $GOPATH. I'll start with some boring stuff and quickly move on to something useful. If you haven't tried go yet, [this](https://golang.org/doc/code.html) is a good page to start.
 
 ## The $GOPATH
 
-It's sort of like **one path to rule them all** solution. All your Go projects and their dependencies go here. This is a bit different from node_modules. The $GOPATH contains following directories.
+It's sort of like *one path to rule them all* solution. All your Go projects and their dependencies go here. This is a bit different from node\_modules. The $GOPATH contains following directories.
 
 ```
 bin/  # compiled binaries
@@ -23,7 +23,7 @@ And there are several approaches to managing the $GOPATH.
 
 ### Per-app $GOPATH
 
-This is the way I tried first because it was similar to having a node_modules directory. Your project would look something like this.
+This is the way I tried first because it was similar to having a node\_modules directory. Your project would look something like this.
 
 ```
 bin/

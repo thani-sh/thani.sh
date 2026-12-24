@@ -3,7 +3,7 @@ title: Day 2 - Built-in Features
 description: This tutorial consists of a number of example go programs demonstrating each feature. It is recommended to try some of them on the Go playground or on your local machine.
 date: 2015-07-28
 tags: ['go']
-layout: 'blog'
+template: 'blog'
 ---
 
 This tutorial consists of a number of example go programs demonstrating each feature. It is recommended to try some of them on the Go playground or on your local machine.
@@ -21,7 +21,7 @@ func main() {
 
 ## Variables
 
-Variables can be declared using the **var** keyword. The “Hello World” string can be stored in a variable before printing.
+Variables can be declared using the *var* keyword. The “Hello World” string can be stored in a variable before printing.
 
 ```go
 package main
@@ -38,7 +38,7 @@ func main() {
 }
 ```
 
-The first 2 lines in the function can be shortened with the “:=” operator. This will attempt to identify the type form the value and use it. In most cases this will work as expected but when using numbers, it will always use **int** for integers and **float64** for floating point numbers. When writing Go programs, the := operator is preferred more than declaring with **var** and assigning later.
+The first 2 lines in the function can be shortened with the “:=” operator. This will attempt to identify the type form the value and use it. In most cases this will work as expected but when using numbers, it will always use *int* for integers and *float64* for floating point numbers. When writing Go programs, the := operator is preferred more than declaring with *var* and assigning later.
 
 Please note that all variables created must be used in the program otherwise it'll give an error when running/compiling. In some cases the “\_” can be used in place of a variable.
 
@@ -46,7 +46,7 @@ Go has many more data types which can be read from the [go specification](https:
 
 ## Functions
 
-Functions can be defined in Go using the **func** keyword. The hello world program can be written using a sayHello function.
+Functions can be defined in Go using the *func* keyword. The hello world program can be written using a sayHello function.
 
 ```go
 package main
@@ -76,7 +76,7 @@ func sayHello(fname, lname string) {
 }
 ```
 
-Go functions can also **return multiple arguments**.
+Go functions can also *return multiple arguments*.
 
 ```go
 package main
@@ -113,11 +113,11 @@ func getGreeter(prefix string) func(name string) {
 }
 ```
 
-Above example also demonstrates why is most commonly known as a **closure**. The function created inside getGreeter captures surrounding variables (in this example, the prefix variable) and remembers it when it's used later.
+Above example also demonstrates why is most commonly known as a *closure*. The function created inside getGreeter captures surrounding variables (in this example, the prefix variable) and remembers it when it's used later.
 
 ## Control Statements
 
-Go only has a few statements to control program flow. They are **if**, **switch**, **for**, **break**, **continue** and **goto**. Go also has a **select** statement which is best explained after getting used to go-routines and basics of concurrent programming in go.
+Go only has a few statements to control program flow. They are *if*, *switch*, *for*, *break*, *continue* and *goto*. Go also has a *select* statement which is best explained after getting used to go-routines and basics of concurrent programming in go.
 
 ### If
 
@@ -259,7 +259,7 @@ Go only has a few data structures built into the language but they are flexible 
 
 ### Slices
 
-Go **arrays** are fixed length therefore not easy to handle. Therefore, go programmers often use slices to store series of data. A slice can be created using the **make** keyword. In this example the **Println** function inside the **fmt** package is used. **fmt.Println** can print more data types than **println**. Packages will be explained more in a future tutorial.
+Go *arrays* are fixed length therefore not easy to handle. Therefore, go programmers often use slices to store series of data. A slice can be created using the *make* keyword. In this example the *Println* function inside the *fmt* package is used. *fmt.Println* can print more data types than *println*. Packages will be explained more in a future tutorial.
 
 ```go
 package main
@@ -310,7 +310,7 @@ func main() {
 }
 ```
 
-The **copy** function can be used to copy data form one slice to another.
+The *copy* function can be used to copy data form one slice to another.
 
 ```go
 package main
@@ -347,7 +347,7 @@ To learn more about how slices work, read [go slice usage and internals](http://
 
 ### Maps
 
-Go map keys can be strings, integers, floats, structs or pointers to data types. This can be useful for mapping one value to another with many data types. The same **make** keyword can be used to create an empty map.
+Go map keys can be strings, integers, floats, structs or pointers to data types. This can be useful for mapping one value to another with many data types. The same *make* keyword can be used to create an empty map.
 
 ```go
 package main
@@ -430,7 +430,7 @@ func main() {
 }
 ```
 
-Structs may also have **methods** which makes it similar to classes in OOP languages. To add methods to structs, they must be declared outside the main function.
+Structs may also have *methods* which makes it similar to classes in OOP languages. To add methods to structs, they must be declared outside the main function.
 
 ```go
 package main

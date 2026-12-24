@@ -1,7 +1,5 @@
 <script>
-	export let src;
-	export let title = 'Embeded Game';
-	export let height = '600px';
+	let { src, title = 'Embeded Game', height = '600px' } = $props();
 </script>
 
 <div class="my-4 flex border-none" style="height: {height};">
