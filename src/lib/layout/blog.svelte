@@ -1,25 +1,38 @@
 <script lang="ts">
 	import { ChevronLeft, SquarePen } from '@lucide/svelte';
-	import { browser } from '$app/environment';
+	import type { Snippet } from 'svelte';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 
-	export let title: string;
-	export let date: string;
-	export let tags: string[];
+	let {
+		title,
+		date,
+		tags,
+		children
+	}: {
+		title: string;
+		date: string;
+		tags?: string[];
+		children: Snippet;
+	} = $props();
 
 	// Get the last path segment from the URL
-	$: slug = browser
-		? window.location.pathname.split('/').filter(Boolean).pop() || ''
-		: page?.url?.pathname.split('/').filter(Boolean).pop() || '';
+	let slug = $derived(
+		browser
+			? window.location.pathname.split('/').filter(Boolean).pop() || ''
+			: page?.url?.pathname.split('/').filter(Boolean).pop() || ''
+	);
 
 	// Format date to only show the date part (YYYY-MM-DD or locale string)
-	$: formattedDate = date
-		? new Date(date).toLocaleDateString(undefined, {
-				year: 'numeric',
-				month: 'long',
-				day: 'numeric'
-			})
-		: '';
+	let formattedDate = $derived(
+		date
+			? new Date(date).toLocaleDateString(undefined, {
+					year: 'numeric',
+					month: 'long',
+					day: 'numeric'
+				})
+			: ''
+	);
 </script>
 
 <a href="/" class="btn btn-circle btn-ghost absolute top-4 left-4">
@@ -39,11 +52,11 @@
 </header>
 
 <main class="prose max-w-none">
-	<slot />
+	{@render children()}
 </main>
 
 <footer class="mt-8">
-	{#if tags?.length > 0}
+	{#if tags && tags.length > 0}
 		<div class="flex flex-wrap items-center gap-2">
 			<span class="font-semibold">Tags:</span>
 			{#each tags as tag}

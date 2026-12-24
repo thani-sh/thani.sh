@@ -3,7 +3,7 @@ title: Day 1 - Getting Started
 description: The go playground is where go code can be run easily and fast therefore it makes an efficient place to try new go code. This also makes the playground useful when learning how to program with Go.
 date: 2015-07-27
 tags: ['go']
-layout: 'blog'
+template: 'blog'
 ---
 
 <script>
@@ -19,7 +19,7 @@ The go playground is where go code can be run easily and fast therefore it makes
 
 > The Go Playground is a web service that runs on [golang.org](https://golang.org/)'s servers. The service receives a Go program, compiles, links, and runs the program inside a sandbox, then returns the output. (Go Playground About Page)
 
-When visiting the playground, it will already have a simple a hello-world like program in the editor. The code can be executed using the **Run** button. Google chrome users can install the [Better Go Playground](https://chrome.google.com/webstore/detail/better-go-playground/odfhkelcmblecfdnboahphiafolojmpl?hl=en) extension for syntax highlighting, code auto completion, auto save and more features.
+When visiting the playground, it will already have a simple a hello-world like program in the editor. The code can be executed using the *Run* button. Google chrome users can install the [Better Go Playground](https://chrome.google.com/webstore/detail/better-go-playground/odfhkelcmblecfdnboahphiafolojmpl?hl=en) extension for syntax highlighting, code auto completion, auto save and more features.
 
 ## Installing Go
 
@@ -27,7 +27,7 @@ The Go playground is awesome but it has it's limits. To run most go programs, yo
 
 ### Installing on Windows
 
-Download the [go1.4.2.windows-amd64.msi](https://storage.googleapis.com/golang/go1.4.2.windows-amd64.msi) file (or the [go1.4.2.windows-386.msi](https://storage.googleapis.com/golang/go1.4.2.windows-386.msi) file for 32-bit systems) and follow the setup process. It will install go tools and update your **PATH** variable to include go commands.
+Download the [go1.4.2.windows-amd64.msi](https://storage.googleapis.com/golang/go1.4.2.windows-amd64.msi) file (or the [go1.4.2.windows-386.msi](https://storage.googleapis.com/golang/go1.4.2.windows-386.msi) file for 32-bit systems) and follow the setup process. It will install go tools and update your *PATH* variable to include go commands.
 
 ### Installing on Mac OSX
 
@@ -63,7 +63,7 @@ The go run command can be used to run a go file. Only go files inside a main pac
 
 The go build command can be used to compile go code and create an executable file. These files are statically compiled therefore do not require go tools to be installed in order to run.
 
-Go also supports cross os/arch compiling. As of Go 1.4 cross OS compiling can be a bit tricky therefore tools such [gox](https://github.com/mitchellh/gox) can be useful. From Go 1.5 cross compiling become as simple and easy as setting **GOOS** and **GOARCH** environment variables when running the Go build command.
+Go also supports cross os/arch compiling. As of Go 1.4 cross OS compiling can be a bit tricky therefore tools such [gox](https://github.com/mitchellh/gox) can be useful. From Go 1.5 cross compiling become as simple and easy as setting *GOOS* and *GOARCH* environment variables when running the Go build command.
 
 The go build command can be run from the hello-world directory to build the program for current operating system and architecture.
 
@@ -74,4 +74,4 @@ The go build command can be run from the hello-world directory to build the prog
 
 ## What's Next?
 
-The next tutorial will be on Go packages the **GOPATH**. Until the next article is published, it's a good idea to go through the [Tour of Go](https://tour.golang.org/list) to get a glimpse of go syntax, data types and built in functions
+The next tutorial will be on Go packages the *GOPATH*. Until the next article is published, it's a good idea to go through the [Tour of Go](https://tour.golang.org/list) to get a glimpse of go syntax, data types and built in functions

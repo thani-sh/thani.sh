@@ -25,9 +25,18 @@ const posts = slugs.map((slug) => {
 	const frontmatterLines = frontmatterText.split('\n');
 	const frontmatterObj = {};
 	frontmatterLines.forEach((line) => {
-		const [key, value] = line.split(':');
+		const separator = line.indexOf(':');
+		if (separator === -1) return;
+		const key = line.slice(0, separator).trim();
+		let value = line.slice(separator + 1).trim();
+		if (
+			(value.startsWith("'") && value.endsWith("'")) ||
+			(value.startsWith('"') && value.endsWith('"'))
+		) {
+			value = value.slice(1, -1);
+		}
 		if (key && value) {
-			frontmatterObj[key.trim()] = value.trim();
+			frontmatterObj[key] = value;
 		}
 	});
 	const title = frontmatterObj['title'] || slug;

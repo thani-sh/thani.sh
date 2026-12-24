@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SocialIcons from '$lib/ui/SocialIcons.svelte';
+	import SocialIcons from '#lib/ui/SocialIcons.svelte';
 
 	// Career data: chronological order. Kadira first (Storybook birthplace),
 	// then Creately → Klarna → Normative → PostNord. Only the start year on

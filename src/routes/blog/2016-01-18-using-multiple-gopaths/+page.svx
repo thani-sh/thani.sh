@@ -3,7 +3,7 @@ title: Using multiple GOPATHs
 description: Is it possible to use multiple directories as GOPATH and how does it behave when downloading packages or when importing go pacakges from code?
 date: 2016-01-18
 tags: ['go']
-layout: 'blog'
+template: 'blog'
 ---
 
 Is it possible to use multiple directories as GOPATH and how does it behave when downloading packages or when importing go pacakges from code?

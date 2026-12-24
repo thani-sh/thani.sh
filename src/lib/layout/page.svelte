@@ -1,15 +1,25 @@
 <script lang="ts">
 	import { ChevronLeft, SquarePen } from '@lucide/svelte';
-	import { browser } from '$app/environment';
+	import type { Snippet } from 'svelte';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 
-	export let title: string;
-	export let parent: string;
+	let {
+		title,
+		parent,
+		children
+	}: {
+		title: string;
+		parent: string;
+		children: Snippet;
+	} = $props();
 
 	// Get the last path segment from the URL
-	$: slug = browser
-		? window.location.pathname.split('/').filter(Boolean).pop() || ''
-		: page?.url?.pathname.split('/').filter(Boolean).pop() || '';
+	let slug = $derived(
+		browser
+			? window.location.pathname.split('/').filter(Boolean).pop() || ''
+			: page?.url?.pathname.split('/').filter(Boolean).pop() || ''
+	);
 </script>
 
 <a href="/blog/{parent}" class="btn btn-circle btn-ghost absolute top-4 left-4">
@@ -28,5 +38,5 @@
 </header>
 
 <main class="prose max-w-none">
-	<slot />
+	{@render children()}
 </main>

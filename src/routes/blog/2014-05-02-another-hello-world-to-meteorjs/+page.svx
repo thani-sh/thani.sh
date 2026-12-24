@@ -3,7 +3,7 @@ title: ‘Hello World' to MeteorJS
 description: In this tutorial, I'll try to walk you through building a simple realtime wall (like a guestbook) where anyone can post messages.
 date: 2014-05-02
 tags: ['meteor']
-layout: 'blog'
+template: 'blog'
 ---
 
 In this tutorial, I'll try to walk you through building a simple realtime wall (like a guestbook) where anyone can post messages. And let's try to do this without using any magic.

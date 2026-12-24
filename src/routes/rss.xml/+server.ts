@@ -1,4 +1,4 @@
-import { getPosts } from '$lib/data';
+import { getPosts } from '#lib/data.ts';
 import type { RequestHandler } from './$types';
 
 const escapeXml = (s: string): string =>

@@ -3,11 +3,11 @@ title: Multiplayer Tetris Game (part 3)
 description: This tutorial continues where we left off on part 2. We will split the code into multiple files to make it easier to maintain and implement a few more game rules.
 date: 2022-11-11
 tags: ['js']
-layout: 'blog'
+template: 'blog'
 ---
 
 <script>
-import { GameIframe } from "$lib/ui";
+import { GameIframe } from "#lib/ui/index.ts";
 </script>
 
 This tutorial continues where we left off on part 2. We will split the code into multiple files to make it easier to maintain and implement a few more game rules.
@@ -22,7 +22,7 @@ First of all, do we need to refactor the game code? why?
 
 I'm not against refactoring code but sometimes we get carried away optimizing the code without adding any value. So we should make it clear what we are planning to improve, why and we should justify the decision.
 
-I think this is a good time to introduce Architecture Decision Records (in short, ADRs) to this project. This is a good way to keep track of what we are going to change and even more important **why** we are making any changes. Which decisions should be written down is debatable and it should be decided by you and your team
+I think this is a good time to introduce Architecture Decision Records (in short, ADRs) to this project. This is a good way to keep track of what we are going to change and even more important *why* we are making any changes. Which decisions should be written down is debatable and it should be decided by you and your team
 
 It is common to have ADR#01 as the decision to keep records of architecture decisions. Let's start with ADR#02.
 
@@ -91,12 +91,12 @@ You can learn more about [ADRs here](https://adr.github.io/) and also [adr-tools
 
 Let's add some more game rules and see if the code can keep up with the changes. To recap, these were our requirements we ahve been working with so far:
 
-**R1: it should be possible for multiple players to play the game**
+*R1: it should be possible for multiple players to play the game*
 
 - R1.1: Players share the same keyboard and display to play this game
 - R1.2: At least 2 players should be able to play this game together
 
-**R2: it should support all the basic rules of a "Tetris like" game**
+*R2: it should support all the basic rules of a "Tetris like" game*
 
 - R2.1: Shapes should never overlap with other shapes in the game.
 - R2.2: There is an "active shape" per player which can be rotated or moved left, right and down by the player.

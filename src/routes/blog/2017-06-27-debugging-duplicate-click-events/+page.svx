@@ -3,7 +3,7 @@ title: Duplicate click events
 description: While trying to debug this issue, we found out a couple of interesting things about how Angular manages event handlers.
 date: 2017-06-27
 tags: ['js', 'angular']
-layout: 'blog'
+template: 'blog'
 ---
 
 <script>
@@ -79,4 +79,4 @@ It requires more experiments to check the performance impact on the app caused b
 
 To learn more about the Angular EventManager, I highly recommend taking 5 minutes to go through [the source code](https://github.com/angular/angular/tree/5293794316cc1b0f57d5d88b3fefdf6ae29d0d97/packages/platform-browser/src/dom/events). Also check this [blog post](https://medium.com/@TheLarkInn/hacking-angular2-binding-multiple-dom-events-f781b14ef676) about writing custom EventManagerPlugins.
 
-**Edit:** fixed a mistake in the example code about related to event bubbling.
+*Edit:* fixed a mistake in the example code about related to event bubbling.

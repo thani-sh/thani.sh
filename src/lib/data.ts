@@ -151,7 +151,7 @@ const posts: Post[] = [
     "summary": "I, like many other developers, always use Github to host my projects. And like most of them I thought all of  my public projects are by default open source."
   },
   {
-    "title": "Day 3",
+    "title": "Day 3: Packages",
     "slug": "2015-07-29-day-3--packages",
     "date": "2015-07-29",
     "summary": "All go packages except packages from the standard library are placed inside the $GOPATH. A package consists of a set of go files in a directory."
