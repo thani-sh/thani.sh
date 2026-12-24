@@ -63,7 +63,12 @@
 	});
 
 	// URL-driven pagination so reload / back / share work as expected.
-	let pageIndex = $derived(Math.max(1, Number(page.url.searchParams.get('page') ?? '1') || 1));
+	// Query strings are unavailable during prerender, so start at page 1 and
+	// pick up ?page=N on the client after hydration.
+	let pageIndex = $derived.by(() => {
+		if (!browser) return 1;
+		return Math.max(1, Number(page.url.searchParams.get('page') ?? '1') || 1);
+	});
 	let totalPages = $derived(Math.max(1, Math.ceil(data.posts.length / perPage)));
 	let clampedIndex = $derived(Math.min(pageIndex, totalPages));
 	let paginatedPosts = $derived(

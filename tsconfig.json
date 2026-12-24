@@ -4,6 +4,6 @@
 		"sourceMap": true,
 		"strict": true
 	},
-	"include": ["src", "vite.config.ts", "cloudflare.config.ts"],
+	"include": ["src", "vite.config.ts"],
 	"exclude": ["node_modules", "src/routes/blog/**/generated", "src/routes/blog/**/embed-poc"]
 }
